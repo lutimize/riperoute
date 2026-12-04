@@ -1,0 +1,19 @@
+{
+  "name": "riperoute",
+  "version": "1.0.0",
+  "description": "RipeRoute: three AI agents plan a food-rescue day; a deterministic verifier signs off every step.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/dev.js",
+    "test": "node --test test/*.test.js",
+    "record": "node --env-file-if-exists=.env scripts/record-run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

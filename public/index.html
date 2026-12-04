@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RipeRoute - food rescue dispatch with verified AI agents</title>
+  <meta name="description" content="Three AI agents plan a food-rescue day from messy donor messages. A deterministic verifier signs off every lot, route and message.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <div>
+        <h1>RipeRoute</h1>
+        <p>Agents plan the food-rescue day. A verifier with no model in it signs off every step.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="btn-live" class="primary" type="button">Run live agents</button>
+      <button id="btn-replay" type="button">Replay recorded run</button>
+      <button id="btn-reset" type="button" class="ghost">Reset</button>
+      <details class="keybox">
+        <summary>Own Gemini key</summary>
+        <label for="key">Gemini API key (kept in this tab only)</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza...">
+      </details>
+    </div>
+  </header>
+
+  <section class="pipeline" aria-label="Agent pipeline">
+    <div class="stage" data-role="intake"><b>Intake agent</b><span class="st">waiting</span><small>donor messages to verified lots</small></div>
+    <div class="stage" data-role="dispatch"><b>Dispatch agent</b><span class="st">waiting</span><small>lots to sites, drivers and routes</small></div>
+    <div class="stage" data-role="messenger"><b>Messenger agent</b><span class="st">waiting</span><small>plan to fact-checked texts</small></div>
+    <div class="stage verifier"><b>Verifier</b><span class="st" id="v-count">0 checks</span><small>deterministic, no model</small></div>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite">Pick a run. The recorded run replays a real Gemini session; the tools and the verifier still run live in your browser.</p>
+
+  <section class="metrics" aria-label="Results">
+    <div><span id="m-rec">0</span><small>lbs recorded</small></div>
+    <div><span id="m-routed">0</span><small>lbs routed</small></div>
+    <div><span id="m-meals">0</span><small>meals (1.2 lbs each)</small></div>
+    <div><span id="m-rej">0</span><small>unsafe or unproven proposals stopped</small></div>
+    <div><span id="m-human">0</span><small>items handed to a human</small></div>
+  </section>
+
+  <main class="grid">
+    <section class="panel inbox" aria-labelledby="h-inbox">
+      <h2 id="h-inbox">Donor inbox <small>untrusted text</small></h2>
+      <ol id="inbox"></ol>
+    </section>
+
+    <section class="panel center" aria-labelledby="h-map">
+      <h2 id="h-map">Saturday routes</h2>
+      <div class="map-wrap"><svg id="map" viewBox="0 0 560 420" role="img" aria-label="Map of donors, sites and driver routes"></svg></div>
+      <div id="legend" class="legend"></div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section class="panel trace" aria-labelledby="h-trace">
+      <h2 id="h-trace">Verifier trace</h2>
+      <ol id="trace"><li class="empty">Every tool call the agents make shows up here with the verifier's verdict.</li></ol>
+    </section>
+  </main>
+
+  <section class="grid2">
+    <section class="panel" aria-labelledby="h-lots">
+      <h2 id="h-lots">Lots</h2>
+      <div class="table-wrap"><table id="lots"><thead><tr><th>Lot</th><th>Item</th><th>Temp</th><th class="n">lbs</th><th>Use by</th><th>Goes to</th></tr></thead><tbody><tr><td colspan="6" class="empty">No lots yet.</td></tr></tbody></table></div>
+    </section>
+    <section class="panel" aria-labelledby="h-human">
+      <h2 id="h-human">Human review queue</h2>
+      <ul id="human"><li class="empty">Nothing yet.</li></ul>
+    </section>
+  </section>
+
+  <section class="panel msgs" aria-labelledby="h-msgs">
+    <h2 id="h-msgs">Outgoing messages <small>every time, weight and place checked against the plan</small></h2>
+    <div id="drafts" class="drafts"><p class="empty">No messages yet.</p></div>
+  </section>
+
+  <footer class="foot">
+    <p>Sample data: every organisation, person and address is fictional. Built for AGENTRA 2K26. Model: Gemini via the Gemini API. <a href="https://github.com/lutimize/riperoute">Source</a></p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
