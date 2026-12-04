@@ -18,7 +18,7 @@ const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 }, d
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
-await page.goto(`${base}/?pace=1400`, { waitUntil: 'networkidle' });
+await page.goto(`${base}/?pace=2600`, { waitUntil: 'networkidle' });
 await page.waitForSelector('#inbox li');
 
 await page.addStyleTag({ content: `
@@ -108,8 +108,10 @@ await scrollTo('body', 'start');
 // 4. dispatch
 await cap('Dispatch agent: it proposes, the verifier re-simulates each driver route and accepts or rejects with a reason code.');
 await wait(7000);
-await cap('Rejections are normal here: halal and nut-free conflicts, missed windows, no fridge, expiry before the next distribution.');
+await cap('Rejections are normal here: missed windows, shift overruns, hot food that would sit too long, no fridge, halal and nut-free rules.');
 await pointTo('#trace');
+await wait(10000);
+await cap("Example: adding a milk pickup to Priya's van would have delayed the hot vegetables past two hours. Rejected: HOT_HOLD_EXCEEDED.");
 await wait(9000);
 await cap('Every rejected proposal changes nothing. The agent reads the code and tries another site, driver or split.');
 await stageDone('dispatch');
@@ -124,9 +126,17 @@ await cap('Messenger agent: every time, every "N lbs" and every place name in a 
 await stageDone('messenger');
 await scrollTo('#h-msgs');
 await wait(7000);
+await cap('Fifteen texts are ready. Eleven drafts were rejected first, mostly for naming a donor that is not on that site plan; the agent rewrote them.');
+await wait(6000);
 await scrollTo('#h-lots');
-await cap('Each lot shows where its pounds went. Anything the agents could not place safely is in the human review queue.');
+await cap('Each lot shows where its pounds went: 1,284 of 1,444 lbs routed, about 1,070 meals.');
 await wait(7000);
+await pointTo('#human li:nth-child(3)');
+await cap('Human review queue: the wings that sat out, the injected instruction, and two vague messages, each with the exact quote.');
+await wait(8000);
+await pointTo('#human li:nth-child(5)');
+await cap('Frozen turkeys could not reach the halal food bank before any refrigerated shift ended, so they go to a person, not to a guess.');
+await wait(8000);
 await scrollTo('body', 'start');
 await cap('');
 await pointTo('.metrics');

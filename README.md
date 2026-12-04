@@ -19,6 +19,7 @@ None of them can change anything directly. Every tool call goes through a determ
 - Live demo: https://riperoute.vercel.app (if the free model quota is busy, press **Replay recorded run**: it replays a real Gemini session while the tools and verifier still run live in the browser)
 - Built for AGENTRA 2K26 (Global Agentic AI Hackathon), December 2026. All code in this repository was written during the hackathon.
 - Tracks: Multi-Agent Collaboration, AI for Social Impact.
+- Demo video (2:27): https://www.youtube.com/watch?v=EgH-th64u3s
 - Pitch deck: [docs/RipeRoute-deck.pdf](docs/RipeRoute-deck.pdf)
 
 ## Why
